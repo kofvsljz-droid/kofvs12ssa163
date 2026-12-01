@@ -1,0 +1,388 @@
+# Clash Meta / Mihomo 配置（需要支持 mieru 的较新内核）
+mixed-port: 7890
+allow-lan: true
+bind-address: "*"
+mode: rule
+log-level: info
+ipv6: false
+unified-delay: true
+tcp-concurrent: true
+find-process-mode: strict
+global-client-fingerprint: chrome
+
+geodata-mode: true
+geo-auto-update: true
+geo-update-interval: 24
+
+profile:
+  store-selected: true
+  store-fake-ip: true
+
+dns:
+  enable: true
+  ipv6: false
+  listen: 0.0.0.0:1053
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - "*.lan"
+    - "*.local"
+    - "+.msftconnecttest.com"
+    - "+.msftncsi.com"
+    - "localhost.ptlogin2.qq.com"
+    - "time.*.com"
+    - "ntp.*.com"
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  proxy-server-nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  nameserver-policy:
+    "geosite:geolocation-!cn":
+      - https://1.1.1.1/dns-query
+      - https://dns.google/dns-query
+
+proxies:
+  - {name: "🇭🇰 直连-香港01", type: mieru, server: hk.cdn.games.cdnazuremicrosoft.com, port: 443, username: d188e052-a01b-4fe1-8a91-41e77e8de74e, password: d188e052-a01b-4fe1-8a91-41e77e8de74e, transport: TCP, udp: true}
+  - {name: "🇭🇰 直连-香港02", type: mieru, server: hk.box.cdnazuremicrosoft.com, port: 8443, username: d188e052-a01b-4fe1-8a91-41e77e8de74e, password: d188e052-a01b-4fe1-8a91-41e77e8de74e, transport: TCP, udp: true}
+  - {name: "🇭🇰 直连-香港03", type: mieru, server: boxhk.cdnazuremicrosoft.com, port: 65535, username: d188e052-a01b-4fe1-8a91-41e77e8de74e, password: d188e052-a01b-4fe1-8a91-41e77e8de74e, transport: TCP, udp: true}
+  - {name: "🇭🇰 直连-香港04-5x", type: mieru, server: hk.box0.cdnazuremicrosoft.com, port: 8443, username: d188e052-a01b-4fe1-8a91-41e77e8de74e, password: d188e052-a01b-4fe1-8a91-41e77e8de74e, transport: TCP, udp: true}
+  - {name: "🇯🇵 直连-日本01-5x", type: mieru, server: jp1.cdn.games.cdnazuremicrosoft.com, port: 3389, username: d188e052-a01b-4fe1-8a91-41e77e8de74e, password: d188e052-a01b-4fe1-8a91-41e77e8de74e, transport: TCP, udp: true}
+  - {name: "🇸🇬 直连-新加坡01-5x", type: mieru, server: sg.index.cdnazuremicrosoft.com, port: 443, username: d188e052-a01b-4fe1-8a91-41e77e8de74e, password: d188e052-a01b-4fe1-8a91-41e77e8de74e, transport: TCP, udp: true}
+  - {name: "🇰🇷 直连-韩国01", type: mieru, server: kr.index.cdnazuremicrosoft.com, port: 443, username: d188e052-a01b-4fe1-8a91-41e77e8de74e, password: d188e052-a01b-4fe1-8a91-41e77e8de74e, transport: TCP, udp: true}
+  - {name: "🇺🇸 直连-美国01", type: mieru, server: us.index2.cdnazuremicrosoft.com, port: 80, username: d188e052-a01b-4fe1-8a91-41e77e8de74e, password: d188e052-a01b-4fe1-8a91-41e77e8de74e, transport: TCP, udp: true}
+  - {name: "🇺🇸 直连-美国02", type: mieru, server: index.us.cdnazuremicrosoft.com, port: 443, username: d188e052-a01b-4fe1-8a91-41e77e8de74e, password: d188e052-a01b-4fe1-8a91-41e77e8de74e, transport: TCP, udp: true}
+  - {name: "🇺🇸 直连-美国03", type: mieru, server: us.index3.cdnazuremicrosoft.com, port: 8888, username: d188e052-a01b-4fe1-8a91-41e77e8de74e, password: d188e052-a01b-4fe1-8a91-41e77e8de74e, transport: TCP, udp: true}
+  - {name: "🇺🇸 直连-美国04", type: mieru, server: us.index4.cdnazuremicrosoft.com, port: 8443, username: d188e052-a01b-4fe1-8a91-41e77e8de74e, password: d188e052-a01b-4fe1-8a91-41e77e8de74e, transport: TCP, udp: true}
+  - {name: "🇭🇰 pro-香港-01", type: vless, server: 48739.sdwan.digitaldashcloud.com, port: 58711, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: api.adidas.com, client-fingerprint: ios, reality-opts: {public-key: xcvDnr-7GFZkLWZgOjNozMFBJNK96lMZJeJ27idnTGc, short-id: "9e88606340b91187"}}
+  - {name: "🇭🇰 pro-香港-02", type: vless, server: 33046.sdwan.digitaldashcloud.com, port: 58712, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: api.adidas.com, client-fingerprint: chrome, reality-opts: {public-key: en2L9xxQOv2w4eD0sxqu3eOFGnqOxZLWuR9sFqBDdAM, short-id: "f266fd3d4e"}}
+  - {name: "🇭🇰 pro-香港-03", type: vless, server: 94212.sdwan.digitaldashcloud.com, port: 58713, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: api.adidas.com, client-fingerprint: safari, reality-opts: {public-key: pDLX46ucLtF5q13vH65lR_2ztY0TNzuAvoHc_MybS0Q, short-id: "715335e6264a13"}}
+  - {name: "🇭🇰 pro-香港-04", type: vless, server: 33964.sdwan.digitaldashcloud.com, port: 58714, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: api.adidas.com, client-fingerprint: chrome, reality-opts: {public-key: fO1QeHsh4kk_UXGuQnsS6KXD8Lm9oZaeMY-DEz8K4zI, short-id: "f8d3a365119b"}}
+  - {name: "🇭🇰 pro-香港-05", type: vless, server: 85185.sdwan.digitaldashcloud.com, port: 58715, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: api.adidas.com, client-fingerprint: chrome, reality-opts: {public-key: xhQQ393yiOwgfp2JzIu0Qfg-5oG3M5Y71mBmI0WM9kU, short-id: "eab17137bf1d2bad"}}
+  - {name: "🇺🇸 pro-美国01", type: vless, server: 60019.sdwan.digitaldashcloud.com, port: 60775, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: api.adidas.com, client-fingerprint: chrome, reality-opts: {public-key: 2J1JGfkg39tJVB_Yv9fZPHCwuB_AfTBtMygLOyu6EFg, short-id: "eaf7f5"}}
+  - {name: "🇺🇸 pro-美国02", type: vless, server: 38823.sdwan.digitaldashcloud.com, port: 60776, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: api.adidas.com, client-fingerprint: edge, reality-opts: {public-key: rPR7TUpmOpwShZeyLs2QFa46zzCBNkNdYkxe7-trUUc, short-id: "63290ae7179078"}}
+  - {name: "🇺🇸 pro-美国03", type: vless, server: 03190.sdwan.digitaldashcloud.com, port: 60777, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: api.adidas.com, client-fingerprint: ios, reality-opts: {public-key: auZ3lOH__9P934nW11MtEbDIbj6Bwdb9FxtXec2m-jI, short-id: "796ab5b5f7"}}
+  - {name: "🇺🇸 pro-美国04", type: vless, server: 09310.sdwan.digitaldashcloud.com, port: 60778, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: api.adidas.com, client-fingerprint: edge, reality-opts: {public-key: oWW0W-HnpRDLoE2XwW-O84ZCbaJDjXO0JtHd45rMpG8, short-id: "d8e6a481cdea"}}
+  - {name: "🇺🇸 pro-美国05", type: vless, server: 13912.sdwan.digitaldashcloud.com, port: 60779, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: api.adidas.com, client-fingerprint: qq, reality-opts: {public-key: Kwwjr2eJEoE5Y14_U-G7_iGGC2mVar-V__mpfB_VE1g, short-id: "562a3a220687"}}
+  - {name: "🇸🇬 pro-新加坡01", type: vless, server: 48953.sdwan.digitaldashcloud.com, port: 5453, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: api.adidas.com, client-fingerprint: ios, reality-opts: {public-key: ME3WVet9JGIOTjNStEo0B5-cIvIMKDUwDKbjw-aBSEo, short-id: "9a63ebd579"}}
+  - {name: "🇸🇬 pro-新加坡02", type: vless, server: 53288.sdwan.digitaldashcloud.com, port: 55567, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: api.adidas.com, client-fingerprint: edge, reality-opts: {public-key: 0soGDTguByd3I9e2nLuzkw5BOHELZ_AHHDkA0Zx3JRA, short-id: "f3f70ca767"}}
+  - {name: "🇸🇬 pro-新加坡03", type: vless, server: 73961.sdwan.digitaldashcloud.com, port: 56845, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: api.adidas.com, client-fingerprint: safari, reality-opts: {public-key: ag5gsMDFJWArRUR6gyL1PxMBGBdXzoriLj5dkFh7xGU, short-id: "d11b9a32be"}}
+  - {name: "🇸🇬 pro-新加坡04", type: vless, server: 69380.sdwan.digitaldashcloud.com, port: 56846, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: api.adidas.com, client-fingerprint: chrome, reality-opts: {public-key: 3emmWrmF-Ng86iKFuT6MiCFoWup4RSSqxQxRLR8TqB8, short-id: "88298adaffd382"}}
+  - {name: "🇯🇵 pro-日本01", type: vless, server: 49459.sdwan.digitaldashcloud.com, port: 55569, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: api.adidas.com, client-fingerprint: qq, reality-opts: {public-key: DPhViTQH8MZ2cPKNtB4_UNAq1_a32PlPHtQX49Yew1M, short-id: "4c5a975455f02a"}}
+  - {name: "🇯🇵 pro-日本02", type: vless, server: 12738.sdwan.digitaldashcloud.com, port: 5454, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: api.adidas.com, client-fingerprint: qq, reality-opts: {public-key: 7Mb18pl7fH3NvhVevIVTgRdPlAorUucOWMlUaTrDV0o, short-id: "4265cc8365"}}
+  - {name: "🇹🇼 pro-台湾01", type: vless, server: 95474.sdwan.digitaldashcloud.com, port: 54387, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: api.adidas.com, client-fingerprint: safari, reality-opts: {public-key: qqb-vrDIPSrFIithw497zM-LmGUEcTo-dqAjhHi6kyY, short-id: "f810"}}
+  - {name: "🇲🇴 pro-澳门-20x", type: vless, server: 16636.sdwan.digitaldashcloud.com, port: 52541, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: api.adidas.com, client-fingerprint: firefox, reality-opts: {public-key: _DBQoND5nxcCxxCU0tO0b-h0E10ZFtPTwSp8CJ-f-gs, short-id: "ce5793a7ad9594"}}
+  - {name: "🇬🇧 pro-英国01", type: vless, server: 43434.sdwan.digitaldashcloud.com, port: 5456, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: api.adidas.com, client-fingerprint: safari, reality-opts: {public-key: T12f62QAO_IXip2xZ3U-BevIkjWab0EjzdzYI9kYkFg, short-id: "f4e3"}}
+  - {name: "🇬🇧 pro-英国02", type: vless, server: 08027.sdwan.digitaldashcloud.com, port: 5457, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: api.adidas.com, client-fingerprint: edge, reality-opts: {public-key: 8Ct9wBZLha-ePZMWbSau9ViKgbwlCgEsbGMjNnoVDzw, short-id: "9da3779ceafd"}}
+  - {name: "🇹🇭 pro-泰国01-2x", type: vless, server: 40199.sdwan.digitaldashcloud.com, port: 5458, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: api.adidas.com, client-fingerprint: qq, reality-opts: {public-key: NfmPfb_XeLj8j8cho5JkVKW3u_KA2G5UrZyOAhZAxn8, short-id: "ba80520852fb9c25"}}
+  - {name: "🇮🇳 pro-印度-2x", type: vless, server: 25146.sdwan.digitaldashcloud.com, port: 50154, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: api.adidas.com, client-fingerprint: firefox, reality-opts: {public-key: kIaMH-Cbd4HabpswpjqD_txSxXFbqFjz6PsIadG5nV0, short-id: "238303"}}
+  - {name: "🇻🇳 pro-越南", type: vless, server: 01124.sdwan.digitaldashcloud.com, port: 60013, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: api.adidas.com, client-fingerprint: edge, reality-opts: {public-key: mcL0jagupr0AWJCb80sHTxhsAgD1xnrpb1bM20UTT0U, short-id: "31cef3438d"}}
+  - {name: "🇭🇰 lite-香港-01", type: vless, server: 02726.cdn.digitaldashcloud.com, port: 2087, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: repost.aws, client-fingerprint: firefox, reality-opts: {public-key: ALHje8E3d2TkkY2XnWRsZyw5nCptpdjHj1Yzs7_i_E8, short-id: "7b1602ae8a72ed0a"}}
+  - {name: "🇭🇰 lite-香港-02", type: vless, server: 04065.cdn.digitaldashcloud.com, port: 9443, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: www.eero.com, client-fingerprint: chrome, reality-opts: {public-key: hY7qJ-wCkHHGHgsWYPxVX67YkyNgAexTG3kyWhifpy0, short-id: "e1b7e52b41b7c0a7"}}
+  - {name: "🇭🇰 lite-香港-03", type: vless, server: 49763.cdn.digitaldashcloud.com, port: 5061, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: avs-alexa-na.amazon.com, client-fingerprint: chrome, reality-opts: {public-key: wNrhtcfnWjGsoCZvg63C7YodW10yvcqmhXR0dtT783I, short-id: "ddef6ecb8bd7ca0e"}}
+  - {name: "🇺🇸 lite-美国01", type: vless, server: 39411.cdn.digitaldashcloud.com, port: 2083, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: sellercentral.amazon.ae, client-fingerprint: qq, reality-opts: {public-key: jfCghsA56FO67wkLWAfCMSPYB1F6kQkkrojv5PsZKXI, short-id: "b9a06699d73869a9"}}
+  - {name: "🇺🇸 lite-美国02", type: vless, server: 56141.cdn.digitaldashcloud.com, port: 8920, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: images-na.ssl-images-amazon.com, client-fingerprint: qq, reality-opts: {public-key: guYuZha_BnUq8TZ316FylutJ8EuHP5xRQsbGXIdNmBk, short-id: "384bb2cf00d91a90"}}
+  - {name: "🇺🇸 lite-美国03", type: vless, server: 48696.cdn.digitaldashcloud.com, port: 2053, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: business.amazon.com, client-fingerprint: firefox, reality-opts: {public-key: NtE45klly89HE5x1djJrfvNnAokWO-OtV0FKD6n9_xU, short-id: "792e1c8de5b6e6d6"}}
+  - {name: "🇸🇬 lite-新加坡01", type: vless, server: 63369.cdn.digitaldashcloud.com, port: 6514, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: www.amazon.nl, client-fingerprint: safari, reality-opts: {public-key: qNd6MWRYFBgXnEqj3vf3K-bB9JZ5v3hVK1sdurgGWCs, short-id: "02e7b5b154e340ce"}}
+  - {name: "🇸🇬 lite-新加坡02", type: vless, server: 94076.cdn.digitaldashcloud.com, port: 15671, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: www.amazon.com.be, client-fingerprint: edge, reality-opts: {public-key: ZJFE8ADmle161t4Tn5X6wqvP4RDPKfeMxENt8h594zk, short-id: "706030ef0be31d4b"}}
+  - {name: "🇯🇵 lite-日本01", type: vless, server: 05557.cdn.digitaldashcloud.com, port: 7443, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: business.amazon.com.au, client-fingerprint: chrome, reality-opts: {public-key: CXt1liJyAb-5vgsD_VROhs7kXwOz9DFjvFtM_r_QL28, short-id: "b5f8108aacdd2b6f"}}
+  - {name: "🇯🇵 lite-日本02", type: vless, server: 59658.cdn.digitaldashcloud.com, port: 10443, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: music.amazon.com.au, client-fingerprint: firefox, reality-opts: {public-key: jfovzfzTWrXvEA5q6T48LN_x958wijkRCAtpYSxoSio, short-id: "f0cce225780a02dc"}}
+  - {name: "🇩🇪 lite-德国01", type: vless, server: 33446.cdn.digitaldashcloud.com, port: 2376, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: a0.awsstatic.com, client-fingerprint: edge, reality-opts: {public-key: ZozQd5Nlt_cF-xYZgUmGeYR4c-NpwK4eWTjh8lNpVWs, short-id: "8d71dabb94f88b30"}}
+  - {name: "🇫🇷 lite-法国01", type: vless, server: 20573.cdn.digitaldashcloud.com, port: 8443, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: a1.awsstatic.com, client-fingerprint: firefox, reality-opts: {public-key: Q16CVq-OP6cc2ugbaT1PTYYW_AErYPDDJ2JJBK-tqn0, short-id: "a9d34f4dfe461f5d"}}
+  - {name: "🇹🇼 lite-台湾01", type: vless, server: 26617.cdn.digitaldashcloud.com, port: 4443, uuid: d188e052-a01b-4fe1-8a91-41e77e8de74e, network: tcp, udp: true, tls: true, flow: xtls-rprx-vision, servername: business.amazon.co.uk, client-fingerprint: edge, reality-opts: {public-key: E6XD__G0KCmX1LibW4qwafvYXID5zci_bcwKueuhEA8, short-id: "807c3fa325465508"}}
+
+
+proxy-groups:
+  - name: "🌐 节点选择"
+    type: select
+    proxies:
+      - "🚀 自动选择"
+      - "🇭🇰 直连-香港01"
+      - "🇭🇰 直连-香港02"
+      - "🇭🇰 直连-香港03"
+      - "🇭🇰 直连-香港04-5x"
+      - "🇯🇵 直连-日本01-5x"
+      - "🇸🇬 直连-新加坡01-5x"
+      - "🇰🇷 直连-韩国01"
+      - "🇺🇸 直连-美国01"
+      - "🇺🇸 直连-美国02"
+      - "🇺🇸 直连-美国03"
+      - "🇺🇸 直连-美国04"
+      - "🇭🇰 pro-香港-01"
+      - "🇭🇰 pro-香港-02"
+      - "🇭🇰 pro-香港-03"
+      - "🇭🇰 pro-香港-04"
+      - "🇭🇰 pro-香港-05"
+      - "🇺🇸 pro-美国01"
+      - "🇺🇸 pro-美国02"
+      - "🇺🇸 pro-美国03"
+      - "🇺🇸 pro-美国04"
+      - "🇺🇸 pro-美国05"
+      - "🇸🇬 pro-新加坡01"
+      - "🇸🇬 pro-新加坡02"
+      - "🇸🇬 pro-新加坡03"
+      - "🇸🇬 pro-新加坡04"
+      - "🇯🇵 pro-日本01"
+      - "🇯🇵 pro-日本02"
+      - "🇹🇼 pro-台湾01"
+      - "🇲🇴 pro-澳门-20x"
+      - "🇬🇧 pro-英国01"
+      - "🇬🇧 pro-英国02"
+      - "🇹🇭 pro-泰国01-2x"
+      - "🇮🇳 pro-印度-2x"
+      - "🇻🇳 pro-越南"
+      - "🇭🇰 lite-香港-01"
+      - "🇭🇰 lite-香港-02"
+      - "🇭🇰 lite-香港-03"
+      - "🇺🇸 lite-美国01"
+      - "🇺🇸 lite-美国02"
+      - "🇺🇸 lite-美国03"
+      - "🇸🇬 lite-新加坡01"
+      - "🇸🇬 lite-新加坡02"
+      - "🇯🇵 lite-日本01"
+      - "🇯🇵 lite-日本02"
+      - "🇩🇪 lite-德国01"
+      - "🇫🇷 lite-法国01"
+      - "🇹🇼 lite-台湾01"
+      - "DIRECT"
+
+  - name: "🚀 自动选择"
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    proxies:
+      - "🇭🇰 直连-香港01"
+      - "🇭🇰 直连-香港02"
+      - "🇭🇰 直连-香港03"
+      - "🇭🇰 直连-香港04-5x"
+      - "🇯🇵 直连-日本01-5x"
+      - "🇸🇬 直连-新加坡01-5x"
+      - "🇰🇷 直连-韩国01"
+      - "🇺🇸 直连-美国01"
+      - "🇺🇸 直连-美国02"
+      - "🇺🇸 直连-美国03"
+      - "🇺🇸 直连-美国04"
+      - "🇭🇰 pro-香港-01"
+      - "🇭🇰 pro-香港-02"
+      - "🇭🇰 pro-香港-03"
+      - "🇭🇰 pro-香港-04"
+      - "🇭🇰 pro-香港-05"
+      - "🇺🇸 pro-美国01"
+      - "🇺🇸 pro-美国02"
+      - "🇺🇸 pro-美国03"
+      - "🇺🇸 pro-美国04"
+      - "🇺🇸 pro-美国05"
+      - "🇸🇬 pro-新加坡01"
+      - "🇸🇬 pro-新加坡02"
+      - "🇸🇬 pro-新加坡03"
+      - "🇸🇬 pro-新加坡04"
+      - "🇯🇵 pro-日本01"
+      - "🇯🇵 pro-日本02"
+      - "🇹🇼 pro-台湾01"
+      - "🇭🇰 lite-香港-01"
+      - "🇭🇰 lite-香港-02"
+      - "🇭🇰 lite-香港-03"
+      - "🇺🇸 lite-美国01"
+      - "🇺🇸 lite-美国02"
+      - "🇺🇸 lite-美国03"
+      - "🇸🇬 lite-新加坡01"
+      - "🇸🇬 lite-新加坡02"
+      - "🇯🇵 lite-日本01"
+      - "🇯🇵 lite-日本02"
+      - "🇹🇼 lite-台湾01"
+
+  - name: "🤖 AI服务"
+    type: select
+    proxies:
+      - "🇺🇸 美国"
+      - "🇯🇵 日本"
+      - "🇸🇬 新加坡"
+      - "🇯🇵 直连-日本01-5x"
+      - "🇸🇬 直连-新加坡01-5x"
+      - "🇺🇸 直连-美国01"
+      - "🇺🇸 直连-美国02"
+      - "🇺🇸 直连-美国03"
+      - "🇺🇸 直连-美国04"
+      - "🇺🇸 pro-美国01"
+      - "🇺🇸 pro-美国02"
+      - "🇺🇸 pro-美国03"
+      - "🇺🇸 pro-美国04"
+      - "🇺🇸 pro-美国05"
+      - "🇸🇬 pro-新加坡01"
+      - "🇸🇬 pro-新加坡02"
+      - "🇸🇬 pro-新加坡03"
+      - "🇸🇬 pro-新加坡04"
+      - "🇯🇵 pro-日本01"
+      - "🇯🇵 pro-日本02"
+      - "🇹🇼 pro-台湾01"
+      - "🇬🇧 pro-英国01"
+      - "🇬🇧 pro-英国02"
+      - "🇺🇸 lite-美国01"
+      - "🇺🇸 lite-美国02"
+      - "🇺🇸 lite-美国03"
+      - "🇸🇬 lite-新加坡01"
+      - "🇸🇬 lite-新加坡02"
+      - "🇯🇵 lite-日本01"
+      - "🇯🇵 lite-日本02"
+      - "🇹🇼 lite-台湾01"
+
+  - name: "🎬 流媒体"
+    type: select
+    proxies:
+      - "🌐 节点选择"
+      - "🇭🇰 香港"
+      - "🇺🇸 美国"
+      - "🇯🇵 日本"
+      - "🇸🇬 新加坡"
+      - "🇭🇰 直连-香港01"
+      - "🇭🇰 直连-香港02"
+      - "🇭🇰 直连-香港03"
+      - "🇭🇰 直连-香港04-5x"
+      - "🇯🇵 直连-日本01-5x"
+      - "🇸🇬 直连-新加坡01-5x"
+      - "🇺🇸 直连-美国01"
+      - "🇺🇸 直连-美国02"
+      - "🇺🇸 直连-美国03"
+      - "🇺🇸 直连-美国04"
+      - "🇭🇰 pro-香港-01"
+      - "🇭🇰 pro-香港-02"
+      - "🇭🇰 pro-香港-03"
+      - "🇭🇰 pro-香港-04"
+      - "🇭🇰 pro-香港-05"
+      - "🇺🇸 pro-美国01"
+      - "🇺🇸 pro-美国02"
+      - "🇺🇸 pro-美国03"
+      - "🇺🇸 pro-美国04"
+      - "🇺🇸 pro-美国05"
+      - "🇸🇬 pro-新加坡01"
+      - "🇸🇬 pro-新加坡02"
+      - "🇸🇬 pro-新加坡03"
+      - "🇸🇬 pro-新加坡04"
+      - "🇯🇵 pro-日本01"
+      - "🇯🇵 pro-日本02"
+      - "🇹🇼 pro-台湾01"
+      - "🇭🇰 lite-香港-01"
+      - "🇭🇰 lite-香港-02"
+      - "🇭🇰 lite-香港-03"
+      - "🇺🇸 lite-美国01"
+      - "🇺🇸 lite-美国02"
+      - "🇺🇸 lite-美国03"
+      - "🇸🇬 lite-新加坡01"
+      - "🇸🇬 lite-新加坡02"
+      - "🇯🇵 lite-日本01"
+      - "🇯🇵 lite-日本02"
+      - "🇹🇼 lite-台湾01"
+
+  - name: "📲 Telegram"
+    type: select
+    proxies:
+      - "🌐 节点选择"
+      - "🇸🇬 新加坡"
+      - "🇭🇰 香港"
+      - "🇺🇸 美国"
+
+  - name: "🐟 漏网之鱼"
+    type: select
+    proxies:
+      - "🌐 节点选择"
+      - "DIRECT"
+
+  - name: "🇭🇰 香港"
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    proxies:
+      - "🇭🇰 直连-香港01"
+      - "🇭🇰 直连-香港02"
+      - "🇭🇰 直连-香港03"
+      - "🇭🇰 直连-香港04-5x"
+      - "🇭🇰 pro-香港-01"
+      - "🇭🇰 pro-香港-02"
+      - "🇭🇰 pro-香港-03"
+      - "🇭🇰 pro-香港-04"
+      - "🇭🇰 pro-香港-05"
+      - "🇭🇰 lite-香港-01"
+      - "🇭🇰 lite-香港-02"
+      - "🇭🇰 lite-香港-03"
+
+  - name: "🇺🇸 美国"
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    proxies:
+      - "🇺🇸 直连-美国01"
+      - "🇺🇸 直连-美国02"
+      - "🇺🇸 直连-美国03"
+      - "🇺🇸 直连-美国04"
+      - "🇺🇸 pro-美国01"
+      - "🇺🇸 pro-美国02"
+      - "🇺🇸 pro-美国03"
+      - "🇺🇸 pro-美国04"
+      - "🇺🇸 pro-美国05"
+      - "🇺🇸 lite-美国01"
+      - "🇺🇸 lite-美国02"
+      - "🇺🇸 lite-美国03"
+
+  - name: "🇯🇵 日本"
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    proxies:
+      - "🇯🇵 直连-日本01-5x"
+      - "🇯🇵 pro-日本01"
+      - "🇯🇵 pro-日本02"
+      - "🇯🇵 lite-日本01"
+      - "🇯🇵 lite-日本02"
+
+  - name: "🇸🇬 新加坡"
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    proxies:
+      - "🇸🇬 直连-新加坡01-5x"
+      - "🇸🇬 pro-新加坡01"
+      - "🇸🇬 pro-新加坡02"
+      - "🇸🇬 pro-新加坡03"
+      - "🇸🇬 pro-新加坡04"
+      - "🇸🇬 lite-新加坡01"
+      - "🇸🇬 lite-新加坡02"
+
+  - name: "🌍 其他地区"
+    type: select
+    proxies:
+      - "🇰🇷 直连-韩国01"
+      - "🇹🇼 pro-台湾01"
+      - "🇲🇴 pro-澳门-20x"
+      - "🇬🇧 pro-英国01"
+      - "🇬🇧 pro-英国02"
+      - "🇹🇭 pro-泰国01-2x"
+      - "🇮🇳 pro-印度-2x"
+      - "🇻🇳 pro-越南"
+      - "🇩🇪 lite-德国01"
+      - "🇫🇷 lite-法国01"
+      - "🇹🇼 lite-台湾01"
+
+rules:
+  - GEOIP,private,DIRECT,no-resolve
+  - GEOSITE,category-ads-all,REJECT
+  - GEOSITE,category-ai-!cn,🤖 AI服务
+  - GEOSITE,netflix,🎬 流媒体
+  - GEOSITE,disney,🎬 流媒体
+  - GEOSITE,hbo,🎬 流媒体
+  - GEOSITE,primevideo,🎬 流媒体
+  - GEOSITE,spotify,🎬 流媒体
+  - GEOSITE,telegram,📲 Telegram
+  - GEOIP,telegram,📲 Telegram,no-resolve
+  - GEOSITE,cn,DIRECT
+  - GEOSITE,geolocation-!cn,🌐 节点选择
+  - GEOIP,CN,DIRECT
+  - MATCH,🐟 漏网之鱼
